@@ -1063,11 +1063,36 @@ function fecharImagem() {
 
 
 /* ---------------------------------------------------------
+   19. REINICIAR O TESTE
+   --------------------------------------------------------- */
+function reiniciarTeste() {
+  const certeza = confirm("Deseja apagar as respostas desta tentativa e voltar à página inicial?");
+  if (!certeza) return;
+
+  pararCronometro();
+  apagarGraficos();
+  respostasUsuario = [];
+  questaoAtual = 0;
+  alternativaEscolhida = null;
+  inicioQuestao = null;
+  inicioTeste = null;
+
+  esconder(el("tela-resultados"));
+  esconder(el("tela-quiz"));
+  esconder(el("cronometros"));
+  mostrar(el("tela-inicial"));
+  animar(el("tela-inicial"));
+  window.scrollTo(0, 0);
+}
+
+
+/* ---------------------------------------------------------
    21. LIGAR OS BOTÕES ÀS FUNÇÕES (event listeners)
    --------------------------------------------------------- */
 el("botao-iniciar").addEventListener("click", iniciarTeste);
 el("botao-proxima").addEventListener("click", proximaQuestao);
 el("botao-memorizacao").addEventListener("click", fecharMemorizacao);
+el("botao-reiniciar").addEventListener("click", reiniciarTeste);
 
 // Ampliação da imagem da questão
 el("botao-zoom").addEventListener("click", function () { ampliarImagem(el("imagem-questao").src); });
