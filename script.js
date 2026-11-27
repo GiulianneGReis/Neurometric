@@ -724,7 +724,7 @@ function proximaQuestao() {
 
   // Última questão? Então finaliza
   if (questaoAtual === TOTAL - 1) {
-    pararCronometro(); // a finalização do teste será implementada a seguir
+    finalizarTeste();
     return;
   }
 
@@ -765,6 +765,51 @@ function fecharMemorizacao() {
   window.scrollTo(0, 0);
 }
 
+
+/* ---------------------------------------------------------
+   14. FINALIZAR E CALCULAR OS RESULTADOS
+   --------------------------------------------------------- */
+function finalizarTeste() {
+  tempoTotalSegundos = Math.round((Date.now() - inicioTeste) / 1000);
+  pararCronometro();
+
+  const resultado = calcularResultados();
+  console.log(resultado); // a tela de resultados ainda será criada
+}
+
+function calcularResultados() {
+  let acertos = 0;
+  respostasUsuario.forEach(function (r) {
+    if (r.acertou) acertos++;
+  });
+
+  const erros = TOTAL - acertos;
+  const aproveitamento = (acertos / TOTAL) * 100;
+  const tempoMedio = tempoTotalSegundos / TOTAL;
+
+  // Aproveitamento por categoria
+  const categorias = {};
+  questoes.forEach(function (q, i) {
+    if (!categorias[q.categoria]) categorias[q.categoria] = { total: 0, acertos: 0 };
+    categorias[q.categoria].total++;
+    if (respostasUsuario[i] && respostasUsuario[i].acertou) categorias[q.categoria].acertos++;
+  });
+
+  const qi = calcularQI();
+
+  return {
+    acertos: acertos,
+    erros: erros,
+    aproveitamento: aproveitamento,
+    tempoTotal: tempoTotalSegundos,
+    tempoMedio: tempoMedio,
+    categorias: categorias,
+    qi: qi.qi,
+    pontos: qi.pontos,
+    pontosMaximos: qi.pontosMaximos,
+    percentualPontos: qi.percentual
+  };
+}
 
 /* ---------------------------------------------------------
    FÓRMULA DO QI ESTIMADO
