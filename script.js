@@ -11,10 +11,10 @@
    --------------------------------------------------------- */
 const CONFIG = {
   // Endereço completo do perfil no Instagram.
-  instagramUrl: "https://www.instagram.com/",
+  instagramUrl: "https://www.instagram.com/instafacens/",
 
   // Número do WhatsApp: 55 + DDD + número, só dígitos. Ex.: "5515999998888"
-  whatsappNumero: "5500000000000",
+  whatsappNumero: "5515988104797",
 
   // Mensagem que aparece preenchida ao abrir o WhatsApp.
   whatsappMensagem: "Olá! Gostaria de saber mais sobre o NeuroMetric."
