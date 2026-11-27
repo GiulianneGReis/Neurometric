@@ -441,3 +441,34 @@ function formatarTexto(segundos) {
 function numeroBR(valor, casas) {
   return valor.toFixed(casas).replace(".", ",");
 }
+
+
+/* ---------------------------------------------------------
+   6. CRONÔMETROS (Date.now + setInterval)
+   --------------------------------------------------------- */
+function iniciarCronometro() {
+  inicioTeste = Date.now();
+  pararCronometro(); // evita dois intervalos ao mesmo tempo
+  intervaloCronometro = setInterval(atualizarCronometros, 1000);
+  atualizarCronometros();
+}
+
+function atualizarCronometros() {
+  // Tempo total: conta desde o "Iniciar Quiz" (inclusive nas memorizações)
+  const total = (Date.now() - inicioTeste) / 1000;
+  el("tempo-total").textContent = formatarHoraMinSeg(total);
+
+  // Tempo da questão: só conta enquanto uma questão está na tela
+  if (inicioQuestao !== null) {
+    el("tempo-questao").textContent = formatarMinSeg((Date.now() - inicioQuestao) / 1000);
+  } else {
+    el("tempo-questao").textContent = "00:00";
+  }
+}
+
+function pararCronometro() {
+  if (intervaloCronometro !== null) {
+    clearInterval(intervaloCronometro);
+    intervaloCronometro = null;
+  }
+}
