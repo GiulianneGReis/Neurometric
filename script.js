@@ -475,6 +475,26 @@ function pararCronometro() {
 
 
 /* ---------------------------------------------------------
+   7. INICIAR O TESTE
+   --------------------------------------------------------- */
+function iniciarTeste() {
+  // Zera tudo de uma tentativa anterior
+  questaoAtual = 0;
+  alternativaEscolhida = null;
+  respostasUsuario = [];
+  tempoTotalSegundos = 0;
+
+  esconder(el("tela-inicial"));
+  mostrar(el("tela-quiz"));
+  mostrar(el("cronometros"));
+
+  iniciarCronometro();
+  mostrarQuestao();
+  window.scrollTo(0, 0);
+}
+
+
+/* ---------------------------------------------------------
    8. MOSTRAR A QUESTÃO ATUAL (um único modelo para as 34)
    --------------------------------------------------------- */
 function mostrarQuestao() {
@@ -651,3 +671,9 @@ function atualizarProgresso() {
   el("barra-preenchida").style.width = porcentagem + "%";
   el("questoes-restantes").textContent = "Questões restantes: " + (TOTAL - questaoAtual - 1);
 }
+
+
+/* ---------------------------------------------------------
+   21. LIGAR OS BOTÕES ÀS FUNÇÕES (event listeners)
+   --------------------------------------------------------- */
+el("botao-iniciar").addEventListener("click", iniciarTeste);
