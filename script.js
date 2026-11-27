@@ -623,3 +623,31 @@ function montarAlternativas(questao) {
     lista.appendChild(botao);
   });
 }
+
+
+/* ---------------------------------------------------------
+   9. SELECIONAR UMA ALTERNATIVA
+   --------------------------------------------------------- */
+function selecionarAlternativa(indice) {
+  alternativaEscolhida = indice;
+
+  // Só uma alternativa fica marcada
+  const botoes = el("alternativas").querySelectorAll(".alternativa");
+  botoes.forEach(function (botao, i) {
+    botao.classList.toggle("selecionada", i === indice);
+  });
+
+  // Agora o usuário pode avançar
+  el("botao-proxima").disabled = false;
+}
+
+
+/* ---------------------------------------------------------
+   10. BARRA DE PROGRESSO
+   --------------------------------------------------------- */
+function atualizarProgresso() {
+  const porcentagem = ((questaoAtual + 1) / TOTAL) * 100;
+  el("porcentagem").textContent = numeroBR(porcentagem, 2) + "% concluído";
+  el("barra-preenchida").style.width = porcentagem + "%";
+  el("questoes-restantes").textContent = "Questões restantes: " + (TOTAL - questaoAtual - 1);
+}
