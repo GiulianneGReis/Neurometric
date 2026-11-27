@@ -148,6 +148,126 @@ const questoes = [
     explicacao: "As linhas da grade são acrescentadas ou alteradas de acordo com a progressão estabelecida, correspondendo ao padrão sistemático.",
     imagem: "imagens/Q12.svg",
     imagensAlternativas: imagensDaQuestao(12)
+  },
+  {
+    numero: 13, categoria: "Raciocínio Visual / Padrões e Matrizes",
+    enunciado: "Qual figura continua a rotação?",
+    alternativas: FIGURAS,
+    correta: 4,
+    explicacao: "Na figura E, cada raio de luz encaixa com o trecho visível à esquerda e à direita do espaço azul, abrindo-se em leque a partir da lanterna.",
+    imagem: "imagens/Q13.png",
+    imagensAlternativas: imagensDaQuestao(13)
+  },
+  {
+    numero: 14, categoria: "Raciocínio Visual / Padrões e Matrizes",
+    enunciado: "Qual figura continua a progressão?",
+    alternativas: FIGURAS,
+    correta: 3,
+    explicacao: "As duas ondas que entram no espaço azul sobem da esquerda para a direita. Só a figura D liga as duas curvas sem quebras.",
+    imagem: "imagens/Q14.png",
+    imagensAlternativas: imagensDaQuestao(14)
+  },
+  {
+    numero: 15, categoria: "Raciocínio Visual / Padrões e Matrizes",
+    enunciado: "Qual figura continua o movimento?",
+    alternativas: FIGURAS,
+    correta: 4,
+    explicacao: "Na linha de cima, a fileira inferior troca de lado; na linha de baixo, a fileira superior troca de lado. A figura E é o espelho da figura da direita (quadrado preto à esquerda, branco à direita).",
+    imagem: "imagens/Q15.png",
+    imagensAlternativas: imagensDaQuestao(15)
+  },
+  {
+    numero: 16, categoria: "Raciocínio Visual / Padrões e Matrizes",
+    enunciado: "Qual figura mantém a alternância?",
+    alternativas: FIGURAS,
+    correta: 4,
+    explicacao: "Na coluna da direita o quarto de círculo passa de baixo para cima; na coluna da esquerda o retângulo faz o caminho inverso. O retângulo deve ficar no canto inferior direito (figura E).",
+    imagem: "imagens/Q16.png",
+    imagensAlternativas: imagensDaQuestao(16)
+  },
+  {
+    numero: 17, categoria: "Raciocínio Visual / Rotação de Figuras",
+    enunciado: "Qual figura continua a rotação?",
+    alternativas: FIGURAS,
+    correta: 2,
+    explicacao: "A primeira coluna se repete nas duas linhas; por isso, a segunda coluna também se repete: o pássaro espelhado, igual ao da linha de cima (figura C).",
+    imagem: "imagens/Q17.png",
+    imagensAlternativas: imagensDaQuestao(17)
+  },
+  {
+    numero: 18, categoria: "Raciocínio Visual / Padrões e Matrizes",
+    enunciado: "Qual figura continua a progressão?",
+    alternativas: FIGURAS,
+    correta: 1,
+    explicacao: "A linha de cima tem nariz triangular; a coluna da direita tem rosto quadrado. A resposta é o rosto quadrado com nariz triangular (figura B).",
+    imagem: "imagens/Q18.png",
+    imagensAlternativas: imagensDaQuestao(18)
+  },
+  {
+    numero: 19, categoria: "Raciocínio Visual / Padrões e Matrizes",
+    enunciado: "Qual figura continua a transformação?",
+    descricao: "Analise a sequência de rotação, subdivisões ortogonais e padrão volumétrico nas matrizes para determinar a figura correspondente.",
+    alternativas: FIGURAS,
+    correta: 0,
+    explicacao: "Cada coluna acrescenta listras (face direita e depois topo) e cada linha acrescenta listras (face esquerda e depois topo). No último cubo o topo recebe listras nas duas direções (quadriculado) e as faces laterais ficam listradas (figura A).",
+    imagem: "imagens/Q19.png",
+    imagensAlternativas: imagensDaQuestao(19)
+  },
+  {
+    numero: 20, categoria: "Raciocínio Visual / Padrões e Matrizes",
+    enunciado: "Qual opção continua a contagem?",
+    alternativas: FIGURAS,
+    correta: 2,
+    explicacao: "Em cada linha, um ponto do topo é retirado a cada coluna (primeiro o do canto superior esquerdo, depois o do topo). O dado final fica com 4 pontos: centro, centro-direita e os dois de baixo (figura C).",
+    imagem: "imagens/Q20.png",
+    imagensAlternativas: imagensDaQuestao(20)
+  },
+  {
+    numero: 21, categoria: "Sequências Numéricas",
+    enunciado: "Qual número completa a sequência?",
+    sequencia: ["4", "12", "36", "108", "324", "?"],
+    alternativas: ["970", "972", "975", "324", "1944"],
+    correta: 1,
+    explicacao: "Cada termo é o anterior multiplicado por 3: 324 × 3 = 972.",
+    imagem: null
+  },
+  {
+    numero: 22, categoria: "Sequências Numéricas",
+    enunciado: "Qual número completa a sequência?",
+    sequencia: ["2", "7", "10", "15", "18", "?"],
+    alternativas: ["23", "24", "20", "18", "26"],
+    correta: 0,
+    explicacao: "Os saltos alternam +5 e +3: 2 → 7 → 10 → 15 → 18 → 23.",
+    imagem: null
+  },
+  {
+    numero: 23, categoria: "Lógica Dedutiva",
+    enunciado: "Um prêmio está escondido em uma das três caixas (A, B ou C). Cada caixa tem uma inscrição, e apenas uma das inscrições é verdadeira.",
+    cartoes: [
+      { letra: "A", titulo: "Inscrição Caixa A", sub: "", texto: "\"Prêmio não está aqui\"" },
+      { letra: "B", titulo: "Inscrição Caixa B", sub: "", texto: "\"O prêmio está na Caixa A\"" },
+      { letra: "C", titulo: "Inscrição Caixa C", sub: "", texto: "\"O prêmio não está aqui\"" }
+    ],
+    perguntaFinal: "Em qual caixa está o prêmio?",
+    alternativas: [
+      "Devido à segunda afirmação, está na caixa A.",
+      "Devido à primeira afirmação, está na caixa B.",
+      "Devido à terceira afirmação, está na caixa B.",
+      "Devido à primeira e à segunda afirmação, está na caixa C.",
+      "Devido à primeira e à terceira afirmação, está na caixa B."
+    ],
+    correta: 3,
+    explicacao: "Se o prêmio estivesse em A ou em B, duas inscrições seriam verdadeiras. Com o prêmio em C, só a inscrição da caixa A é verdadeira — a única opção que respeita a regra.",
+    imagem: null
+  },
+  {
+    numero: 24, categoria: "Analogias Verbais",
+    enunciado: "Termômetro está para temperatura, assim como odômetro está para:",
+    descricao: "Selecione a alternativa que completa a relação lógica com exatidão.",
+    alternativas: ["Velocidade", "Pressão", "Empuxo", "Peso", "Distância"],
+    correta: 4,
+    explicacao: "O termômetro mede temperatura; o odômetro mede a distância percorrida.",
+    imagem: null
   }
 ];
 
