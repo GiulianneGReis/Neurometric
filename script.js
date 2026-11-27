@@ -380,6 +380,20 @@ const TOTAL = questoes.length; // 34
 
 
 /* ---------------------------------------------------------
+   3. VARIÁVEIS DE CONTROLE DO TESTE
+   --------------------------------------------------------- */
+let questaoAtual = 0;          // índice da questão na tela (0 a 33)
+let alternativaEscolhida = null; // índice escolhido na questão atual
+let respostasUsuario = [];     // registro de todas as respostas
+
+let inicioTeste = null;        // momento (Date.now) em que o teste começou
+let inicioQuestao = null;      // momento em que a questão atual apareceu
+let tempoTotalSegundos = 0;    // preenchido ao finalizar
+let intervaloCronometro = null; // guarda o setInterval
+let graficos = [];             // gráficos criados (para apagar ao reiniciar)
+
+
+/* ---------------------------------------------------------
    4. ATALHOS PARA OS ELEMENTOS DO HTML
    --------------------------------------------------------- */
 function el(id) { return document.getElementById(id); }
@@ -392,4 +406,38 @@ function animar(elemento) {
   elemento.classList.remove("animar");
   void elemento.offsetWidth; // força o navegador a reiniciar a animação
   elemento.classList.add("animar");
+}
+
+
+/* ---------------------------------------------------------
+   5. FORMATAÇÃO DE TEMPO
+   --------------------------------------------------------- */
+function doisDigitos(n) { return String(n).padStart(2, "0"); }
+
+// 75 -> "01:15"
+function formatarMinSeg(segundos) {
+  segundos = Math.floor(segundos);
+  return doisDigitos(Math.floor(segundos / 60)) + ":" + doisDigitos(segundos % 60);
+}
+
+// 3725 -> "01:02:05"
+function formatarHoraMinSeg(segundos) {
+  segundos = Math.floor(segundos);
+  const h = Math.floor(segundos / 3600);
+  const m = Math.floor((segundos % 3600) / 60);
+  return doisDigitos(h) + ":" + doisDigitos(m) + ":" + doisDigitos(segundos % 60);
+}
+
+// 125 -> "2min 05s" | 42.5 -> "42,5s"
+function formatarTexto(segundos) {
+  if (segundos >= 60) {
+    const s = Math.round(segundos);
+    return Math.floor(s / 60) + "min " + doisDigitos(s % 60) + "s";
+  }
+  return numeroBR(segundos, 1) + "s";
+}
+
+// Número com vírgula (padrão brasileiro): 2.9411 -> "2,94"
+function numeroBR(valor, casas) {
+  return valor.toFixed(casas).replace(".", ",");
 }
