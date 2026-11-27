@@ -375,6 +375,13 @@ const questoes = [
   }
 ];
 
+// Telas de memorização: aparecem DEPOIS da questão com este número.
+const memorizacoes = {
+  3:  { titulo: "Memorize esta sequência numérica", itens: ["2", "3", "1", "9", "7"] },
+  6:  { titulo: "Memorize esta sequência numérica", itens: ["9", "6", "2", "0", "8", "4"] },
+  9:  { titulo: "Memorize esta palavra", itens: ["M", "E", "N", "T", "E"] }
+};
+
 const LETRAS = ["A", "B", "C", "D", "E"];
 const TOTAL = questoes.length; // 34
 
@@ -674,6 +681,80 @@ function atualizarProgresso() {
 
 
 /* ---------------------------------------------------------
+   11. REGISTRAR A RESPOSTA
+   --------------------------------------------------------- */
+function salvarResposta(numero, selecionada, correta, tempo) {
+  respostasUsuario.push({
+    numero: numero,
+    selecionada: selecionada,
+    correta: correta,
+    acertou: selecionada === correta,
+    tempo: tempo // em segundos
+  });
+}
+
+
+/* ---------------------------------------------------------
+   12. AVANÇAR PARA A PRÓXIMA QUESTÃO
+   --------------------------------------------------------- */
+function proximaQuestao() {
+  if (alternativaEscolhida === null) return; // segurança extra
+
+  const questao = questoes[questaoAtual];
+
+  // Para o cronômetro da questão e guarda o tempo (1 casa decimal)
+  const tempo = Math.round((Date.now() - inicioQuestao) / 100) / 10;
+  inicioQuestao = null;
+
+  salvarResposta(questao.numero, alternativaEscolhida, questao.correta, tempo);
+
+  // Última questão? Então finaliza
+  if (questaoAtual === TOTAL - 1) {
+    pararCronometro(); // a finalização do teste será implementada a seguir
+    return;
+  }
+
+  questaoAtual++;
+
+  // Existe tela de memorização depois desta questão?
+  if (memorizacoes[questao.numero]) {
+    mostrarMemorizacao(memorizacoes[questao.numero]);
+  } else {
+    mostrarQuestao();
+    window.scrollTo(0, 0);
+  }
+}
+
+
+/* ---------------------------------------------------------
+   13. TELAS DE MEMORIZAÇÃO
+   --------------------------------------------------------- */
+function mostrarMemorizacao(memo) {
+  el("titulo-memorizacao").textContent = memo.titulo;
+
+  const caixa = el("itens-memorizacao");
+  caixa.innerHTML = "";
+  memo.itens.forEach(function (item) {
+    const div = document.createElement("div");
+    div.className = "item-memo";
+    div.textContent = item;
+    caixa.appendChild(div);
+  });
+
+  atualizarCronometros(); // mostra 00:00 na questão (o total continua)
+  mostrar(el("tela-memorizacao"));
+}
+
+function fecharMemorizacao() {
+  esconder(el("tela-memorizacao"));
+  mostrarQuestao(); // a questão seguinte já foi preparada em proximaQuestao()
+  window.scrollTo(0, 0);
+}
+
+
+/* ---------------------------------------------------------
    21. LIGAR OS BOTÕES ÀS FUNÇÕES (event listeners)
    --------------------------------------------------------- */
 el("botao-iniciar").addEventListener("click", iniciarTeste);
+el("botao-proxima").addEventListener("click", proximaQuestao);
+el("botao-memorizacao").addEventListener("click", fecharMemorizacao);

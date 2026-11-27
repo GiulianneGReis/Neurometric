@@ -255,3 +255,29 @@ button { font-family: inherit; }
   margin-top: 32px; padding-top: 16px; border-top: 1px solid rgba(203, 213, 225, 0.5);
   display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--cinza);
 }
+
+/* ---------- 6. Tela de memorização ---------- */
+.sobreposicao {
+  position: fixed; inset: 0; z-index: 40; padding: 16px;
+  background: rgba(20, 33, 61, 0.4); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+}
+.cartao-memorizacao {
+  width: 100%; max-width: 576px; background: var(--cartao); border-radius: 16px;
+  padding: 40px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+  animation: aparecer 0.3s ease-out; display: flex; flex-direction: column; align-items: center;
+}
+.selo-memorizacao {
+  display: inline-block; padding: 6px 16px; border-radius: 999px; margin-bottom: 20px;
+  background: rgba(59,130,246,0.1); color: var(--azul); border: 1px solid rgba(59,130,246,0.2);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+}
+.cartao-memorizacao h1 { font-size: 24px; font-weight: 700; margin-bottom: 8px; }
+.cartao-memorizacao p { font-size: 14px; color: var(--cinza); max-width: 448px; margin-bottom: 32px; line-height: 1.6; }
+.itens-memorizacao { display: flex; justify-content: center; gap: 12px; width: 100%; margin-bottom: 32px; }
+.item-memo {
+  flex: 1; max-width: 72px; padding: 20px 0; background: var(--fundo); border-radius: 12px;
+  border: 1px solid rgba(203, 213, 225, 0.6); font-size: 36px; font-weight: 800;
+  font-family: ui-monospace, Menlo, Consolas, monospace; transition: border-color 0.2s;
+}
+.item-memo:hover { border-color: rgba(59,130,246,0.5); }
