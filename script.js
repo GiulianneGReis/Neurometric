@@ -20,6 +20,20 @@ const CONFIG = {
   whatsappMensagem: "Olá! Gostaria de saber mais sobre o NeuroMetric."
 };
 
+// Parâmetros da fórmula do QI estimado (explicada na seção 14).
+const CONFIG_QI = {
+  bonusMaximo: 0.20,      // até +20% de pontos por responder rápido
+  tempoLimite: 60,        // a partir de 60 s na questão, o bônus de rapidez é zero
+  penalidadeErro: 0.25,   // cada erro desconta 1/4 de ponto (correção de "chute" com 5 alternativas)
+
+  // Grupo de referência: média e desvio-padrão do percentual de pontos.
+  // Valores provisórios (hipotéticos) até termos resultados reais de participantes.
+  mediaReferencia: 55,    // percentual médio de pontos do grupo
+  desvioReferencia: 18,   // desvio-padrão do percentual de pontos do grupo
+
+  qiMinimo: 55,           // menor QI exibido
+  qiMaximo: 145           // maior QI exibido
+};
 
 
 /* ---------------------------------------------------------
@@ -749,6 +763,42 @@ function fecharMemorizacao() {
   esconder(el("tela-memorizacao"));
   mostrarQuestao(); // a questão seguinte já foi preparada em proximaQuestao()
   window.scrollTo(0, 0);
+}
+
+
+/* ---------------------------------------------------------
+   FÓRMULA DO QI ESTIMADO
+   Passo 1 — pontos de cada questão:
+       acertou: 1 + bônus de rapidez
+                bônus = 0,20 × (1 − tempo / 60)   (nunca negativo)
+       errou:   −0,25
+   Passo 2 — percentual de pontos:
+       percentual = soma dos pontos ÷ pontos máximos × 100
+       (pontos máximos = 34 × 1,20 = 40,8)
+   Passo 3 — converter para a escala de QI (média do grupo = 100):
+       QI = 100 + 15 × (percentual − média) ÷ desvio
+       (limitado entre 55 e 145)
+   --------------------------------------------------------- */
+function calcularQI() {
+  let pontos = 0;
+
+  respostasUsuario.forEach(function (resp) {
+    if (resp.acertou) {
+      const rapidez = Math.max(0, 1 - resp.tempo / CONFIG_QI.tempoLimite);
+      pontos = pontos + 1 + CONFIG_QI.bonusMaximo * rapidez;
+    } else {
+      pontos = pontos - CONFIG_QI.penalidadeErro;
+    }
+  });
+
+  const pontosMaximos = TOTAL * (1 + CONFIG_QI.bonusMaximo);
+  const percentual = Math.max(0, (pontos / pontosMaximos) * 100);
+
+  // Escala tradicional de QI: média 100 e 15 pontos por desvio-padrão
+  let qi = 100 + 15 * (percentual - CONFIG_QI.mediaReferencia) / CONFIG_QI.desvioReferencia;
+  qi = Math.round(Math.min(CONFIG_QI.qiMaximo, Math.max(CONFIG_QI.qiMinimo, qi)));
+
+  return { qi: qi, pontos: pontos, pontosMaximos: pontosMaximos, percentual: percentual };
 }
 
 
