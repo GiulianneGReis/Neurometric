@@ -47,3 +47,34 @@ button { font-family: inherit; }
   to   { opacity: 1; transform: translateY(0); }
 }
 .animar { animation: aparecer 0.35s ease-out; }
+
+/* ---------- 3. Cabeçalho ---------- */
+.cabecalho {
+  position: sticky; top: 0; z-index: 30;
+  background: rgba(245, 249, 251, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(203, 213, 225, 0.6);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+.cabecalho-conteudo {
+  max-width: 1024px; margin: 0 auto; padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.marca { display: flex; align-items: center; gap: 10px; }
+.marca-logo { width: 34px; height: 34px; border-radius: 9px; }
+.marca-nome { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.marca-sub { font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--cinza); }
+
+/* Cronômetros */
+.cronometros { display: flex; gap: 12px; }
+.cronometro {
+  display: flex; align-items: center; gap: 8px;
+  background: #fff; border: 1px solid rgba(203, 213, 225, 0.7);
+  border-radius: 999px; padding: 6px 14px;
+}
+.cronometro > div { display: flex; flex-direction: column; }
+.icone-relogio { width: 14px; height: 14px; }
+.icone-relogio.azul { color: var(--azul); }
+.icone-relogio.roxo { color: var(--roxo); }
+.cronometro-rotulo { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--cinza); line-height: 1; }
+.cronometro-valor { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; font-weight: 700; line-height: 1.3; }

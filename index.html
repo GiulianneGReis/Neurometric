@@ -18,5 +18,42 @@
 </head>
 <body>
 
+  <!-- ===================================================== -->
+  <!-- CABEÇALHO (logo + cronômetros)                         -->
+  <!-- ===================================================== -->
+  <header class="cabecalho">
+    <div class="cabecalho-conteudo">
+      <div class="marca">
+        <img src="imagens/logo.png" alt="Logo NeuroMetric" class="marca-logo">
+        <div>
+          <div class="marca-nome">NeuroMetric</div>
+          <div class="marca-sub">Cognitive Lab</div>
+        </div>
+      </div>
+
+      <!-- Os cronômetros só aparecem durante o teste -->
+      <div class="cronometros escondido" id="cronometros">
+        <div class="cronometro">
+          <svg class="icone-relogio azul" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <div>
+            <span class="cronometro-rotulo">Esta questão</span>
+            <span class="cronometro-valor" id="tempo-questao">00:00</span>
+          </div>
+        </div>
+        <div class="cronometro">
+          <svg class="icone-relogio roxo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <div>
+            <span class="cronometro-rotulo">Tempo total</span>
+            <span class="cronometro-valor" id="tempo-total">00:00:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
 </body>
 </html>
