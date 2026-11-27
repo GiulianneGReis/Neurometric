@@ -1050,8 +1050,34 @@ function criarFigura(src, legenda, classeImagem, classeFigura) {
 
 
 /* ---------------------------------------------------------
+   18. AMPLIAR IMAGEM
+   --------------------------------------------------------- */
+function ampliarImagem(src) {
+  el("imagem-ampliada").src = src;
+  mostrar(el("modal-zoom"));
+}
+
+function fecharImagem() {
+  esconder(el("modal-zoom"));
+}
+
+
+/* ---------------------------------------------------------
    21. LIGAR OS BOTÕES ÀS FUNÇÕES (event listeners)
    --------------------------------------------------------- */
 el("botao-iniciar").addEventListener("click", iniciarTeste);
 el("botao-proxima").addEventListener("click", proximaQuestao);
 el("botao-memorizacao").addEventListener("click", fecharMemorizacao);
+
+// Ampliação da imagem da questão
+el("botao-zoom").addEventListener("click", function () { ampliarImagem(el("imagem-questao").src); });
+el("imagem-questao").addEventListener("click", function () { ampliarImagem(el("imagem-questao").src); });
+
+// Fechar a imagem ampliada: botão ✕, clique fora ou tecla Esc
+el("fechar-zoom").addEventListener("click", fecharImagem);
+el("modal-zoom").addEventListener("click", function (evento) {
+  if (evento.target === el("modal-zoom")) fecharImagem();
+});
+document.addEventListener("keydown", function (evento) {
+  if (evento.key === "Escape") fecharImagem();
+});

@@ -335,3 +335,17 @@ button { font-family: inherit; }
 .revisao-imagens img { max-height: 70px; display: block; margin: 0 auto 4px; cursor: zoom-in; }
 .revisao-imagens img.principal { max-height: 140px; }
 .aviso-final { font-size: 12px; color: #64748B; text-align: center; margin-top: 12px; }
+
+/* ---------- 8. Janela de imagem ampliada ---------- */
+.modal-zoom {
+  position: fixed; inset: 0; z-index: 50; padding: 16px; cursor: zoom-out;
+  background: rgba(20, 33, 61, 0.7); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-conteudo { position: relative; background: #fff; border-radius: 16px; padding: 20px; max-width: 900px; width: 100%; cursor: default; animation: aparecer 0.25s ease-out; }
+.modal-conteudo img { display: block; margin: 0 auto; max-height: 80vh; width: auto; object-fit: contain; }
+.fechar-zoom {
+  position: absolute; top: 10px; right: 10px; width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid var(--borda); background: #fff; font-size: 16px; cursor: pointer;
+}
+.fechar-zoom:hover { color: var(--azul); border-color: var(--azul); }
