@@ -367,3 +367,41 @@ button { font-family: inherit; }
 .rede.whatsapp { background: #25D366; }
 .rede:hover { transform: translateY(-2px) scale(1.06); box-shadow: 0 6px 14px rgba(20,33,61,0.2); }
 .rede:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+
+/* ---------- 10. Responsividade (celular e tablet) ---------- */
+@media (max-width: 900px) {
+  .indicadores { grid-template-columns: repeat(2, 1fr); }
+  .graficos { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .cabecalho-conteudo { padding: 10px 16px; }
+  .marca-nome, .marca-sub { display: none; }
+  .cronometro-rotulo { white-space: nowrap; }
+  .cronometros { gap: 6px; }
+  .cronometro { padding: 5px 9px; gap: 6px; }
+  .cronometro-rotulo { font-size: 8px; }
+
+  .tela-inicial { padding: 32px 16px 48px; }
+  .titulo-inicial { font-size: 30px; }
+  .titulo-qi { font-size: 40px; }
+  .numeros-inicio { gap: 48px; }
+  .cartao-aviso { padding: 22px 20px; }
+
+  .tela-quiz { padding: 20px 16px; }
+  .categoria-questao { display: none; }
+  .cartao-questao { padding: 20px; }
+  .enunciado { font-size: 19px; }
+  .alternativas.com-imagens { grid-template-columns: repeat(2, 1fr); }
+  .botao-principal { width: 100%; min-width: 0; }
+  .grade { grid-template-columns: repeat(3, 60px); }
+
+  .cartao-memorizacao { padding: 28px 18px; }
+  .itens-memorizacao { gap: 6px; }
+  .item-memo { font-size: 26px; padding: 14px 0; }
+
+  .tela-resultados { padding: 24px 16px; }
+  .indicadores { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .item-revisao-detalhes { padding-left: 16px; }
+  .rodape-conteudo { justify-content: center; text-align: center; }
+}
