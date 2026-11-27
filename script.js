@@ -392,8 +392,7 @@ const questoes = [
 // Telas de memorização: aparecem DEPOIS da questão com este número.
 const memorizacoes = {
   3:  { titulo: "Memorize esta sequência numérica", itens: ["2", "3", "1", "9", "7"] },
-  6:  { titulo: "Memorize esta sequência numérica", itens: ["9", "6", "2", "0", "8", "4"] },
-  9:  { titulo: "Memorize esta palavra", itens: ["M", "E", "N", "T", "E"] }
+  6:  { titulo: "Memorize esta sequência numérica", itens: ["9", "6", "2", "0", "8", "4"] }
 };
 
 const LETRAS = ["A", "B", "C", "D", "E"];
