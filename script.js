@@ -268,6 +268,110 @@ const questoes = [
     correta: 4,
     explicacao: "O termômetro mede temperatura; o odômetro mede a distância percorrida.",
     imagem: null
+  },
+  {
+    numero: 25, categoria: "Classificação",
+    enunciado: "Qual elemento não pertence ao mesmo grupo dos demais?",
+    descricao: "Selecione a alternativa correspondente à regra lógica do conjunto geométrico.",
+    alternativas: ["Triângulo", "Heptágono", "Pentágono", "Hexágono", "Eneágono"],
+    correta: 3,
+    explicacao: "Triângulo (3), pentágono (5), heptágono (7) e eneágono (9) têm número ímpar de lados. O hexágono tem 6 lados (par).",
+    imagem: null
+  },
+  {
+    numero: 26, categoria: "Raciocínio Quantitativo",
+    enunciado: "Quanto é 25% de 1286?",
+    descricao: "Selecione uma única alternativa que apresente o cálculo exato.",
+    alternativas: ["214,33", "321,5", "225,5", "345,25", "428,67"],
+    correta: 1,
+    explicacao: "25% é a quarta parte: 1286 ÷ 4 = 321,5.",
+    imagem: null
+  },
+  {
+    numero: 27, categoria: "Lógica Dedutiva",
+    enunciado: "Todos os B são E. Nenhum E é C. Qual conclusão é necessariamente verdadeira?",
+    alternativas: ["Nenhum E é B", "Todos os E são B", "Nenhum B é C", "Todos os C são B", "Alguns B são C"],
+    correta: 2,
+    explicacao: "Todo B está dentro de E, e E não tem nenhum elemento em comum com C. Logo, nenhum B é C.",
+    imagem: null
+  },
+  {
+    numero: 28, categoria: "Raciocínio Espacial",
+    enunciado: "Uma folha é dobrada ao meio verticalmente, e depois dobrada ao meio novamente. Um furo é feito longe da dobra. Ao abrir, quantos furos simétricos aparecem?",
+    descricao: "Selecione a opção que responde corretamente à dedução espacial.",
+    alternativas: ["1", "2", "8", "4", "3"],
+    correta: 3,
+    explicacao: "Duas dobras formam 4 camadas de papel. Um furo atravessa as 4 camadas, gerando 4 furos.",
+    imagem: null
+  },
+  {
+    numero: 29, categoria: "Analogias Verbais",
+    enunciado: "A pintura é para o pincel o que o(a) ___________ é para os instrumentos.",
+    descricao: "Selecione a alternativa que preenche a analogia com exatidão.",
+    alternativas: ["Partitura", "Pensamento", "Melodia", "Sentimento", "Música"],
+    correta: 4,
+    explicacao: "O pincel é a ferramenta que produz a pintura; os instrumentos são as ferramentas que produzem a música.",
+    imagem: null
+  },
+  {
+    numero: 30, categoria: "Analogias Verbais",
+    enunciado: "Epílogo está para romance assim como:",
+    descricao: "Selecione a alternativa correspondente à relação funcional.",
+    alternativas: ["Conclusão está para ensaio", "Prefácio está para enciclopédia", "Prólogo está para peça", "Dois pontos está para música", "X está para matemática"],
+    correta: 0,
+    explicacao: "O epílogo é a parte final de um romance; a conclusão é a parte final de um ensaio.",
+    imagem: null
+  },
+  {
+    numero: 31, categoria: "Sequências Numéricas",
+    enunciado: "Qual número completa a sequência?",
+    descricao: "Identifique a regra que rege o avanço dos termos e selecione a alternativa correspondente.",
+    sequencia: ["4", "5", "8", "13", "20", "?"],
+    alternativas: ["29", "31", "33", "27", "25"],
+    correta: 0,
+    explicacao: "As diferenças são os números ímpares: +1, +3, +5, +7, +9. Logo, 20 + 9 = 29.",
+    imagem: null
+  },
+  {
+    numero: 32, categoria: "Orientação Espacial",
+    enunciado: "Você está voltada para o norte, gira 90° à direita e depois 180°. Para onde está voltada?",
+    descricao: "Determine a orientação direcional final com base nas rotações descritas.",
+    sequencia: ["Início: N (0°)", "+90° dir", "+180°"],
+    sequenciaPequena: true,
+    alternativas: ["Sudeste", "Norte", "Oeste", "Leste", "Sul"],
+    correta: 2,
+    explicacao: "Norte + 90° à direita = Leste. Leste + 180° = Oeste.",
+    imagem: null
+  },
+  {
+    numero: 33, categoria: "Analogias Verbais",
+    enunciado: "Ouro está para maleável assim como:",
+    descricao: "Selecione a opção que apresenta a mesma propriedade característica.",
+    alternativas: ["Vidro está para transparente", "Diamante está para duro", "Água está para líquida", "Gás está para invisível", "Prata está para brilhante"],
+    correta: 1,
+    explicacao: "A maleabilidade é a propriedade física marcante do ouro, assim como a dureza é a propriedade marcante do diamante.",
+    imagem: null
+  },
+  {
+    numero: 34, categoria: "Lógica Dedutiva",
+    enunciado: "Quatro irmãos (Edu, Rui, Noé e Leo) são suspeitos de quebrar um vaso. Ao serem interrogados, eles dão os seguintes depoimentos. Sabe-se que apenas um deles está falando a verdade:",
+    cartoes: [
+      { letra: "E", titulo: "Edu", sub: "Suspeito 1", texto: "\"Rui quebrou o vaso\"" },
+      { letra: "R", titulo: "Rui", sub: "Suspeito 2", texto: "\"Noé quebrou o vaso\"" },
+      { letra: "N", titulo: "Noé", sub: "Suspeito 3", texto: "\"Rui está mentindo\"" },
+      { letra: "L", titulo: "Leo", sub: "Suspeito 4", texto: "\"Não fui eu\"" }
+    ],
+    perguntaFinal: "Quem quebrou o vaso?",
+    alternativas: [
+      "Edu está falando a verdade, Rui quebrou o vaso.",
+      "Rui está falando a verdade, Noé quebrou o vaso.",
+      "Noé está falando a verdade, Leo quebrou o vaso.",
+      "Leo está falando a verdade, Edu quebrou o vaso.",
+      "Noé está falando a verdade, Edu quebrou o vaso."
+    ],
+    correta: 2,
+    explicacao: "Rui e Noé se contradizem, então um deles diz a verdade. Assim, Edu e Leo mentem. Se Leo mente (\"Não fui eu\"), foi Leo. Então Rui mente e Noé é o único que diz a verdade.",
+    imagem: null
   }
 ];
 
