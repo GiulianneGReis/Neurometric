@@ -506,6 +506,7 @@ function iniciarTeste() {
   tempoTotalSegundos = 0;
 
   esconder(el("tela-inicial"));
+  esconder(el("tela-resultados"));
   mostrar(el("tela-quiz"));
   mostrar(el("cronometros"));
 
@@ -774,7 +775,7 @@ function finalizarTeste() {
   pararCronometro();
 
   const resultado = calcularResultados();
-  console.log(resultado); // a tela de resultados ainda será criada
+  mostrarResultados(resultado);
 }
 
 function calcularResultados() {
@@ -844,6 +845,39 @@ function calcularQI() {
   qi = Math.round(Math.min(CONFIG_QI.qiMaximo, Math.max(CONFIG_QI.qiMinimo, qi)));
 
   return { qi: qi, pontos: pontos, pontosMaximos: pontosMaximos, percentual: percentual };
+}
+
+
+/* ---------------------------------------------------------
+   15. MOSTRAR A TELA DE RESULTADOS
+   --------------------------------------------------------- */
+function mostrarResultados(r) {
+  esconder(el("tela-quiz"));
+  esconder(el("cronometros"));
+  mostrar(el("tela-resultados"));
+  animar(el("tela-resultados"));
+
+  const agora = new Date();
+  el("resultado-data").textContent = "Concluído em " + agora.toLocaleDateString("pt-BR") +
+    " às " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+
+  el("res-total").textContent = TOTAL;
+  el("res-acertos").textContent = r.acertos;
+  el("res-erros").textContent = r.erros;
+  el("res-aproveitamento").textContent = numeroBR(r.aproveitamento, 1) + "%";
+  el("res-qi").textContent = r.qi;
+  el("res-qi-detalhe").textContent = "Pontuação: " + numeroBR(r.pontos, 1) + " de " +
+    numeroBR(r.pontosMaximos, 1) + " pontos (" + numeroBR(r.percentualPontos, 1) + "%)";
+  el("res-tempo-total").textContent = formatarTexto(r.tempoTotal);
+  el("res-tempo-medio").textContent = formatarTexto(r.tempoMedio);
+
+  // Anima a barra de aproveitamento a partir do zero
+  el("barra-aproveitamento").style.width = "0%";
+  setTimeout(function () {
+    el("barra-aproveitamento").style.width = r.aproveitamento + "%";
+  }, 100);
+
+  window.scrollTo(0, 0);
 }
 
 

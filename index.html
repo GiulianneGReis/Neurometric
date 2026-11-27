@@ -171,5 +171,46 @@
     </div>
   </div>
 
+  <!-- ===================================================== -->
+  <!-- ETAPA 3 — RESULTADOS                                   -->
+  <!-- ===================================================== -->
+  <main class="tela tela-resultados escondido" id="tela-resultados">
+    <div class="resultado-topo">
+      <div>
+        <div class="resultado-selo">● RESULTADO DA AVALIAÇÃO COGNITIVA</div>
+        <h1>Seu resultado</h1>
+        <p class="resultado-data" id="resultado-data">Concluído em —</p>
+      </div>
+      <button type="button" class="botao-reiniciar" id="botao-reiniciar">↻ Reiniciar teste</button>
+    </div>
+
+    <!-- Cartão de aproveitamento -->
+    <div class="cartao cartao-destaque">
+      <div class="rotulo-pequeno">APROVEITAMENTO</div>
+      <div class="valor-grande"><span id="res-aproveitamento">0,0%</span></div>
+      <div class="barra"><div class="barra-preenchida" id="barra-aproveitamento"></div></div>
+      <p class="texto-pequeno">Percentual de acertos nas 34 questões. Este valor <strong>não</strong> é um QI psicométrico validado.</p>
+    </div>
+
+    <!-- Cartão do QI estimado (fórmula na seção 14 do script.js) -->
+    <div class="cartao cartao-destaque">
+      <div class="rotulo-pequeno">QI ESTIMADO</div>
+      <div class="valor-grande"><span id="res-qi">—</span></div>
+      <p class="texto-pequeno" id="res-qi-detalhe">Pontuação: —</p>
+      <p class="texto-pequeno">Estimativa educacional calculada com acertos, erros e rapidez. Não substitui um teste de QI aplicado por psicólogo.</p>
+    </div>
+
+    <!-- Indicadores -->
+    <div class="indicadores">
+      <div class="cartao indicador"><div class="rotulo-pequeno">TOTAL DE QUESTÕES</div><div class="valor" id="res-total">34</div><div class="texto-pequeno">bateria completa</div></div>
+      <div class="cartao indicador"><div class="rotulo-pequeno">ACERTOS</div><div class="valor" id="res-acertos">0</div><div class="texto-pequeno azul-texto">respostas corretas</div></div>
+      <div class="cartao indicador"><div class="rotulo-pequeno">ERROS</div><div class="valor" id="res-erros">0</div><div class="texto-pequeno vermelho-texto">respostas incorretas</div></div>
+      <div class="cartao indicador"><div class="rotulo-pequeno">TEMPO TOTAL</div><div class="valor" id="res-tempo-total">0s</div><div class="texto-pequeno">do início ao fim</div></div>
+      <div class="cartao indicador"><div class="rotulo-pequeno">TEMPO MÉDIO</div><div class="valor" id="res-tempo-medio">0s</div><div class="texto-pequeno">por questão</div></div>
+    </div>
+
+    <p class="aviso-final">Esta é uma avaliação cognitiva com fins educacionais e de autoconhecimento. O aproveitamento não é um diagnóstico psicológico e o teste não é equivalente a instrumentos padronizados.</p>
+  </main>
+
 </body>
 </html>
