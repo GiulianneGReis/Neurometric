@@ -124,3 +124,75 @@ button { font-family: inherit; }
 .habilidades-titulo { font-size: 12px; font-weight: 700; color: #64748B; letter-spacing: 0.15em; margin: 64px 0 20px; }
 .habilidades { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 576px; }
 .habilidades span { background: #F1F5F9; color: #334155; font-size: 12px; font-weight: 500; padding: 6px 14px; border-radius: 8px; }
+
+/* ---------- 5. Tela da questão ---------- */
+.tela-quiz { max-width: 896px; padding: 32px 24px; }
+
+.progresso { margin-bottom: 24px; }
+.progresso-topo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+.etiqueta-questao { background: rgba(219, 234, 254, 0.7); color: #0058BE; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
+.categoria-questao { font-size: 12px; color: #475569; font-weight: 500; margin-left: 6px; }
+.porcentagem { font-size: 12px; font-weight: 700; white-space: nowrap; }
+
+.barra {
+  width: 100%; height: 10px; border-radius: 999px; overflow: hidden; padding: 2px;
+  background: rgba(203, 213, 225, 0.4); border: 1px solid rgba(203, 213, 225, 0.3);
+}
+.barra-preenchida {
+  height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, #3B82F6 0%, #6D5DFB 100%);
+  transition: width 0.5s ease-out; /* barra de progresso animada */
+}
+
+.cartao-questao {
+  background: var(--cartao); border: 1px solid rgba(203, 213, 225, 0.7);
+  border-radius: 16px; padding: 40px; box-shadow: var(--sombra); margin-bottom: 32px;
+}
+.cartao-questao-topo {
+  display: flex; justify-content: space-between; align-items: center;
+  border-bottom: 1px solid rgba(203, 213, 225, 0.5); padding-bottom: 16px; margin-bottom: 24px;
+}
+.item-avaliacao { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cinza); display: flex; align-items: center; gap: 6px; }
+.id-questao { font-size: 12px; color: var(--cinza); font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+.enunciado { font-size: 24px; font-weight: 700; line-height: 1.55; letter-spacing: -0.01em; margin-bottom: 8px; }
+.descricao { font-size: 14px; color: #64748B; margin-bottom: 8px; }
+
+/* Imagem principal da questão */
+.area-imagem {
+  position: relative; display: flex; justify-content: center; align-items: center;
+  background: rgba(255,255,255,0.8); border: 1px solid rgba(203, 213, 225, 0.7);
+  border-radius: 12px; padding: 16px; margin: 24px 0;
+}
+.area-imagem img { max-height: 300px; width: auto; height: auto; object-fit: contain; border-radius: 8px; cursor: zoom-in; }
+.botao-zoom {
+  position: absolute; top: 10px; right: 10px; width: 34px; height: 34px;
+  border-radius: 8px; border: 1px solid var(--borda); background: rgba(255,255,255,0.95);
+  color: #475569; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: color 0.2s, border-color 0.2s;
+}
+.botao-zoom:hover { color: var(--azul); border-color: var(--azul); }
+.botao-zoom svg { width: 18px; height: 18px; }
+
+/* Elementos extras (sequências, grade, cartões de afirmações) */
+.area-extra { margin: 24px 0; }
+.sequencia { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
+.chip {
+  min-width: 56px; padding: 12px 14px; text-align: center; font-size: 22px; font-weight: 800;
+  background: #fff; border: 1px solid rgba(203, 213, 225, 0.8); border-radius: 12px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.chip.interrogacao { background: rgba(59, 130, 246, 0.1); color: var(--azul); border: 2px dashed var(--azul); }
+.chip.pequeno { font-size: 14px; font-family: inherit; font-weight: 600; }
+.seta-seq { color: #94A3B8; font-weight: 700; }
+.grade { display: grid; grid-template-columns: repeat(3, 72px); gap: 10px; justify-content: center; }
+.grade .chip { min-width: 0; }
+.afirmacoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.afirmacao { background: #fff; border: 1px solid rgba(203, 213, 225, 0.8); border-radius: 12px; padding: 14px; }
+.afirmacao-topo { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.afirmacao-letra { width: 30px; height: 30px; border-radius: 8px; background: var(--gradiente); color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.afirmacao-titulo { font-size: 13px; font-weight: 700; }
+.afirmacao-sub { font-size: 11px; color: var(--cinza); }
+.afirmacao-texto { font-size: 14px; font-style: italic; color: #334155; }
+.pergunta-final { margin-top: 16px; font-size: 18px; font-weight: 700; text-align: center; }
+
+.rotulo-alternativas { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #64748B; margin: 8px 0 12px; }
