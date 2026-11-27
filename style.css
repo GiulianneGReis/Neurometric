@@ -349,3 +349,21 @@ button { font-family: inherit; }
   border: 1px solid var(--borda); background: #fff; font-size: 16px; cursor: pointer;
 }
 .fechar-zoom:hover { color: var(--azul); border-color: var(--azul); }
+
+/* ---------- 9. Rodapé com redes sociais ---------- */
+.rodape { border-top: 1px solid rgba(203, 213, 225, 0.6); background: #fff; margin-top: auto; }
+.rodape-conteudo {
+  max-width: 1024px; margin: 0 auto; padding: 18px 24px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+  font-size: 12px; color: var(--cinza);
+}
+.redes-sociais { display: flex; gap: 12px; }
+.rede {
+  width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+  color: #fff; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+}
+.rede svg { width: 22px; height: 22px; }
+.rede.instagram { background: linear-gradient(45deg, #F58529, #DD2A7B 50%, #8134AF 80%, #515BD4); }
+.rede.whatsapp { background: #25D366; }
+.rede:hover { transform: translateY(-2px) scale(1.06); box-shadow: 0 6px 14px rgba(20,33,61,0.2); }
+.rede:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }

@@ -507,6 +507,7 @@ function iniciarTeste() {
 
   esconder(el("tela-inicial"));
   esconder(el("tela-resultados"));
+  esconder(el("rodape"));
   mostrar(el("tela-quiz"));
   mostrar(el("cronometros"));
 
@@ -855,6 +856,7 @@ function mostrarResultados(r) {
   esconder(el("tela-quiz"));
   esconder(el("cronometros"));
   mostrar(el("tela-resultados"));
+  mostrar(el("rodape"));
   animar(el("tela-resultados"));
 
   const agora = new Date();
@@ -1081,8 +1083,19 @@ function reiniciarTeste() {
   esconder(el("tela-quiz"));
   esconder(el("cronometros"));
   mostrar(el("tela-inicial"));
+  mostrar(el("rodape"));
   animar(el("tela-inicial"));
   window.scrollTo(0, 0);
+}
+
+
+/* ---------------------------------------------------------
+   20. LINKS DO INSTAGRAM E WHATSAPP
+   --------------------------------------------------------- */
+function configurarRedesSociais() {
+  el("link-instagram").href = CONFIG.instagramUrl;
+  el("link-whatsapp").href = "https://wa.me/" + CONFIG.whatsappNumero +
+    "?text=" + encodeURIComponent(CONFIG.whatsappMensagem);
 }
 
 
@@ -1106,3 +1119,5 @@ el("modal-zoom").addEventListener("click", function (evento) {
 document.addEventListener("keydown", function (evento) {
   if (evento.key === "Escape") fecharImagem();
 });
+
+configurarRedesSociais();
