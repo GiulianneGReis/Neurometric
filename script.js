@@ -878,6 +878,7 @@ function mostrarResultados(r) {
   }, 100);
 
   criarGraficos(r);
+  montarRevisao();
   window.scrollTo(0, 0);
 }
 
@@ -965,6 +966,86 @@ function criarGraficos(r) {
 function apagarGraficos() {
   graficos.forEach(function (g) { g.destroy(); });
   graficos = [];
+}
+
+
+/* ---------------------------------------------------------
+   17. REVISÃO DAS 34 QUESTÕES (cartões expansíveis)
+   --------------------------------------------------------- */
+function montarRevisao() {
+  const lista = el("lista-revisao");
+  lista.innerHTML = "";
+
+  respostasUsuario.forEach(function (resp, i) {
+    const q = questoes[i];
+    const item = document.createElement("div");
+    item.className = "item-revisao";
+
+    // Cabeçalho clicável
+    const cabecalho = document.createElement("button");
+    cabecalho.type = "button";
+    cabecalho.className = "item-revisao-cabecalho";
+    cabecalho.innerHTML =
+      '<span class="marcador ' + (resp.acertou ? "certo" : "errado") + '">' + (resp.acertou ? "✓" : "✕") + "</span>" +
+      '<span class="item-revisao-titulo"></span>' +
+      '<span class="item-revisao-tempo">' + formatarTexto(resp.tempo) + "</span>" +
+      '<span class="item-revisao-seta">▼</span>';
+    cabecalho.querySelector(".item-revisao-titulo").textContent = "Questão " + q.numero + " — " + q.enunciado;
+    cabecalho.addEventListener("click", function () {
+      item.classList.toggle("aberto");
+    });
+
+    // Detalhes
+    const detalhes = document.createElement("div");
+    detalhes.className = "item-revisao-detalhes";
+    adicionarLinha(detalhes, "Resultado: ", resp.acertou ? "Acertou" : "Errou");
+    adicionarLinha(detalhes, "Sua resposta: ", LETRAS[resp.selecionada] + ") " + q.alternativas[resp.selecionada]);
+    adicionarLinha(detalhes, "Resposta correta: ", LETRAS[q.correta] + ") " + q.alternativas[q.correta]);
+    adicionarLinha(detalhes, "Tempo gasto: ", formatarTexto(resp.tempo));
+    if (q.explicacao) adicionarLinha(detalhes, "Explicação: ", q.explicacao);
+
+    // Imagens originais (quando existem)
+    if (q.imagem || q.imagensAlternativas) {
+      const imagens = document.createElement("div");
+      imagens.className = "revisao-imagens";
+      if (q.imagem) imagens.appendChild(criarFigura(q.imagem, "Enunciado", "principal", ""));
+      if (q.imagensAlternativas) {
+        q.imagensAlternativas.forEach(function (src, j) {
+          let classe = "";
+          if (j === q.correta) classe = "correta";
+          else if (j === resp.selecionada) classe = "escolhida-errada";
+          imagens.appendChild(criarFigura(src, LETRAS[j], "", classe));
+        });
+      }
+      detalhes.appendChild(imagens);
+    }
+
+    item.appendChild(cabecalho);
+    item.appendChild(detalhes);
+    lista.appendChild(item);
+  });
+}
+
+function adicionarLinha(pai, rotulo, texto) {
+  const p = document.createElement("p");
+  const b = document.createElement("strong");
+  b.textContent = rotulo;
+  p.appendChild(b);
+  p.appendChild(document.createTextNode(texto));
+  pai.appendChild(p);
+}
+
+function criarFigura(src, legenda, classeImagem, classeFigura) {
+  const figura = document.createElement("figure");
+  if (classeFigura) figura.className = classeFigura;
+  const img = document.createElement("img");
+  img.src = src;
+  img.alt = legenda;
+  if (classeImagem) img.className = classeImagem;
+  img.addEventListener("click", function () { ampliarImagem(src); });
+  figura.appendChild(img);
+  figura.appendChild(document.createTextNode(legenda));
+  return figura;
 }
 
 

@@ -309,3 +309,29 @@ button { font-family: inherit; }
 .caixa-grafico { position: relative; height: 280px; }
 .caixa-grafico.pequeno { height: 260px; }
 .aviso-graficos { font-size: 13px; color: var(--vermelho); text-align: center; }
+
+/* Revisão com cartões expansíveis */
+.lista-revisao { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.item-revisao { border: 1px solid var(--borda); border-radius: 12px; overflow: hidden; background: var(--cartao); }
+.item-revisao-cabecalho {
+  width: 100%; border: none; background: transparent; cursor: pointer; text-align: left;
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; font-size: 14px; color: var(--marinho);
+}
+.item-revisao-cabecalho:hover { background: #fff; }
+.marcador { width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 13px; }
+.marcador.certo { background: var(--verde); }
+.marcador.errado { background: var(--vermelho); }
+.item-revisao-titulo { flex: 1; font-weight: 600; }
+.item-revisao-tempo { font-size: 12px; color: var(--cinza); white-space: nowrap; }
+.item-revisao-seta { transition: transform 0.2s; color: #94A3B8; }
+.item-revisao.aberto .item-revisao-seta { transform: rotate(180deg); }
+.item-revisao-detalhes { display: none; padding: 0 16px 16px 56px; font-size: 14px; line-height: 1.6; }
+.item-revisao.aberto .item-revisao-detalhes { display: block; animation: aparecer 0.25s ease-out; }
+.item-revisao-detalhes p { margin-top: 6px; }
+.revisao-imagens { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: flex-end; }
+.revisao-imagens figure { background: #fff; border: 1px solid var(--borda); border-radius: 8px; padding: 6px; text-align: center; font-size: 11px; font-weight: 700; }
+.revisao-imagens figure.correta { border: 2px solid var(--verde); }
+.revisao-imagens figure.escolhida-errada { border: 2px solid var(--vermelho); }
+.revisao-imagens img { max-height: 70px; display: block; margin: 0 auto 4px; cursor: zoom-in; }
+.revisao-imagens img.principal { max-height: 140px; }
+.aviso-final { font-size: 12px; color: #64748B; text-align: center; margin-top: 12px; }
