@@ -305,3 +305,7 @@ button { font-family: inherit; }
 .vermelho-texto { color: var(--vermelho); }
 
 .indicadores { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.graficos { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; }
+.caixa-grafico { position: relative; height: 280px; }
+.caixa-grafico.pequeno { height: 260px; }
+.aviso-graficos { font-size: 13px; color: var(--vermelho); text-align: center; }

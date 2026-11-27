@@ -877,7 +877,94 @@ function mostrarResultados(r) {
     el("barra-aproveitamento").style.width = r.aproveitamento + "%";
   }, 100);
 
+  criarGraficos(r);
   window.scrollTo(0, 0);
+}
+
+
+/* ---------------------------------------------------------
+   16. GRÁFICOS (Chart.js)
+   --------------------------------------------------------- */
+function criarGraficos(r) {
+  apagarGraficos();
+
+  // Se a biblioteca não carregou (sem internet), avisa e segue sem gráficos
+  if (typeof Chart === "undefined") {
+    mostrar(el("aviso-graficos"));
+    return;
+  }
+  esconder(el("aviso-graficos"));
+
+  Chart.defaults.font.family = "Inter, sans-serif";
+  Chart.defaults.color = "#525E7D";
+
+  // Gráfico 1 — pizza de acertos e erros
+  graficos.push(new Chart(el("grafico-pizza"), {
+    type: "pie",
+    data: {
+      labels: ["Acertos", "Erros"],
+      datasets: [{ data: [r.acertos, r.erros], backgroundColor: ["#3B82F6", "#EF4444"], borderColor: "#fff", borderWidth: 2 }]
+    },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: "bottom" } } }
+  }));
+
+  // Gráfico 2 — tempo gasto em cada questão
+  graficos.push(new Chart(el("grafico-tempo"), {
+    type: "bar",
+    data: {
+      labels: respostasUsuario.map(function (resp) { return "Q" + resp.numero; }),
+      datasets: [{
+        label: "Segundos",
+        data: respostasUsuario.map(function (resp) { return resp.tempo; }),
+        backgroundColor: respostasUsuario.map(function (resp) { return resp.acertou ? "#3B82F6" : "#EF4444"; }),
+        borderRadius: 4
+      }]
+    },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { beginAtZero: true, title: { display: true, text: "segundos" } } }
+    }
+  }));
+
+  // Gráfico 3 — aproveitamento (%) por categoria
+  const nomes = Object.keys(r.categorias);
+  graficos.push(new Chart(el("grafico-categorias"), {
+    type: "bar",
+    data: {
+      labels: nomes,
+      datasets: [{
+        label: "Aproveitamento (%)",
+        data: nomes.map(function (n) {
+          const c = r.categorias[n];
+          return Math.round((c.acertos / c.total) * 1000) / 10;
+        }),
+        backgroundColor: "#6D5DFB",
+        borderRadius: 4
+      }]
+    },
+    options: {
+      indexAxis: "y",
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: function (ctx) {
+              const c = r.categorias[ctx.label];
+              return ctx.raw + "% (" + c.acertos + " de " + c.total + ")";
+            }
+          }
+        }
+      },
+      scales: { x: { min: 0, max: 100, ticks: { callback: function (v) { return v + "%"; } } } }
+    }
+  }));
+}
+
+function apagarGraficos() {
+  graficos.forEach(function (g) { g.destroy(); });
+  graficos = [];
 }
 
 

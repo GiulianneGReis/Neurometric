@@ -212,6 +212,27 @@
       <div class="cartao indicador"><div class="rotulo-pequeno">TEMPO MÉDIO</div><div class="valor" id="res-tempo-medio">0s</div><div class="texto-pequeno">por questão</div></div>
     </div>
 
+    <!-- Gráficos -->
+    <div class="graficos">
+      <div class="cartao">
+        <div class="rotulo-pequeno">GRÁFICO 1</div>
+        <h3>Acertos e erros</h3>
+        <div class="caixa-grafico pequeno"><canvas id="grafico-pizza"></canvas></div>
+      </div>
+      <div class="cartao">
+        <div class="rotulo-pequeno">GRÁFICO 3</div>
+        <h3>Desempenho por categoria</h3>
+        <div class="caixa-grafico"><canvas id="grafico-categorias"></canvas></div>
+      </div>
+    </div>
+    <div class="cartao">
+      <div class="rotulo-pequeno">GRÁFICO 2</div>
+      <h3>Tempo por questão (segundos)</h3>
+      <div class="caixa-grafico"><canvas id="grafico-tempo"></canvas></div>
+      <p class="texto-pequeno">Barras azuis = acertos • barras vermelhas = erros.</p>
+    </div>
+    <p class="aviso-graficos escondido" id="aviso-graficos">Os gráficos precisam de internet para carregar a biblioteca Chart.js. Os números acima continuam corretos.</p>
+
     <p class="aviso-final">Esta é uma avaliação cognitiva com fins educacionais e de autoconhecimento. O aproveitamento não é um diagnóstico psicológico e o teste não é equivalente a instrumentos padronizados.</p>
   </main>
 
