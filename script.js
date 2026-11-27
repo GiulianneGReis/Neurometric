@@ -472,3 +472,154 @@ function pararCronometro() {
     intervaloCronometro = null;
   }
 }
+
+
+/* ---------------------------------------------------------
+   8. MOSTRAR A QUESTÃO ATUAL (um único modelo para as 34)
+   --------------------------------------------------------- */
+function mostrarQuestao() {
+  const questao = questoes[questaoAtual];
+  alternativaEscolhida = null;
+
+  // Número, ID e categoria
+  el("numero-questao").textContent = "Questão " + questao.numero + " de " + TOTAL;
+  el("categoria-questao").textContent = "• " + questao.categoria;
+  el("id-questao").textContent = "ID: NM-" + doisDigitos(questao.numero);
+
+  // Enunciado e descrição
+  el("enunciado").textContent = questao.numero + " — " + questao.enunciado;
+  if (questao.descricao) {
+    el("descricao").textContent = questao.descricao;
+    mostrar(el("descricao"));
+  } else {
+    esconder(el("descricao"));
+  }
+
+  // Imagem principal
+  if (questao.imagem) {
+    el("imagem-questao").src = questao.imagem;
+    el("imagem-questao").alt = "Imagem da Questão " + questao.numero;
+    mostrar(el("area-imagem"));
+  } else {
+    el("imagem-questao").removeAttribute("src");
+    esconder(el("area-imagem"));
+  }
+
+  // Elementos extras (sequência, grade, cartões)
+  montarExtras(questao);
+
+  // Alternativas
+  montarAlternativas(questao);
+
+  // Botão: desabilitado até escolher; texto muda na última questão
+  el("botao-proxima").disabled = true;
+  el("texto-botao-proxima").textContent =
+    (questaoAtual === TOTAL - 1) ? "Finalizar teste" : "Próxima questão";
+
+  atualizarProgresso();
+
+  // Cronômetro da questão começa em 00:00
+  inicioQuestao = Date.now();
+  atualizarCronometros();
+
+  animar(el("cartao-questao"));
+}
+
+// Cria sequências, grade numérica ou cartões de afirmações
+function montarExtras(questao) {
+  const area = el("area-extra");
+  area.innerHTML = "";
+
+  if (questao.sequencia) {
+    const caixa = document.createElement("div");
+    caixa.className = "sequencia";
+    questao.sequencia.forEach(function (valor, i) {
+      if (i > 0) {
+        const seta = document.createElement("span");
+        seta.className = "seta-seq";
+        seta.textContent = "→";
+        caixa.appendChild(seta);
+      }
+      const chip = document.createElement("span");
+      chip.className = "chip";
+      if (valor === "?") chip.classList.add("interrogacao");
+      if (questao.sequenciaPequena) chip.classList.add("pequeno");
+      chip.textContent = valor;
+      caixa.appendChild(chip);
+    });
+    area.appendChild(caixa);
+  }
+
+  if (questao.grade) {
+    const grade = document.createElement("div");
+    grade.className = "grade";
+    questao.grade.forEach(function (valor) {
+      const chip = document.createElement("span");
+      chip.className = "chip" + (valor === "?" ? " interrogacao" : "");
+      chip.textContent = valor;
+      grade.appendChild(chip);
+    });
+    area.appendChild(grade);
+  }
+
+  if (questao.cartoes) {
+    const lista = document.createElement("div");
+    lista.className = "afirmacoes";
+    questao.cartoes.forEach(function (c) {
+      const cartao = document.createElement("div");
+      cartao.className = "afirmacao";
+      cartao.innerHTML =
+        '<div class="afirmacao-topo"><span class="afirmacao-letra"></span>' +
+        '<div><div class="afirmacao-titulo"></div><div class="afirmacao-sub"></div></div></div>' +
+        '<div class="afirmacao-texto"></div>';
+      cartao.querySelector(".afirmacao-letra").textContent = c.letra;
+      cartao.querySelector(".afirmacao-titulo").textContent = c.titulo;
+      cartao.querySelector(".afirmacao-sub").textContent = c.sub;
+      cartao.querySelector(".afirmacao-texto").textContent = c.texto;
+      lista.appendChild(cartao);
+    });
+    area.appendChild(lista);
+
+    const pergunta = document.createElement("p");
+    pergunta.className = "pergunta-final";
+    pergunta.textContent = questao.perguntaFinal;
+    area.appendChild(pergunta);
+  }
+
+  if (area.children.length > 0) mostrar(area); else esconder(area);
+}
+
+// Cria os 5 botões de alternativa (texto ou imagem)
+function montarAlternativas(questao) {
+  const lista = el("alternativas");
+  lista.innerHTML = "";
+
+  const temImagens = Boolean(questao.imagensAlternativas);
+  lista.classList.toggle("com-imagens", temImagens);
+  el("rotulo-alternativas").textContent = temImagens ? "Alternativas disponíveis — selecione uma opção" : "Alternativas de resposta";
+
+  questao.alternativas.forEach(function (texto, indice) {
+    // O cartão inteiro é um botão, então qualquer parte dele é clicável
+    const botao = document.createElement("button");
+    botao.type = "button";
+    botao.className = "alternativa";
+    botao.setAttribute("aria-label", "Alternativa " + LETRAS[indice] + ": " + texto);
+
+    if (temImagens) {
+      botao.innerHTML = '<span class="letra"></span><img alt=""><span class="circulo"></span>';
+      botao.querySelector("img").src = questao.imagensAlternativas[indice];
+      botao.querySelector("img").alt = "Alternativa " + LETRAS[indice];
+    } else {
+      botao.innerHTML =
+        '<span class="alternativa-esquerda"><span class="letra"></span><span class="texto-alternativa"></span></span>' +
+        '<span class="circulo"></span>';
+      botao.querySelector(".texto-alternativa").textContent = texto;
+    }
+    botao.querySelector(".letra").textContent = LETRAS[indice];
+
+    botao.addEventListener("click", function () {
+      selecionarAlternativa(indice);
+    });
+    lista.appendChild(botao);
+  });
+}
